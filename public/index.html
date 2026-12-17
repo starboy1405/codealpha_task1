@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEase — Curated Smart Online Shopping</title>
+  <link rel="icon" type="image/png" href="images/shopease-logo.png" />
+  <link rel="apple-touch-icon" href="images/shopease-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    <span>Complimentary Express Delivery on orders above ₹999 &nbsp;·&nbsp; Use code <strong>WELCOME10</strong> for 10% off</span>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+        <a href="#/" class="brand-logo">
+          <img src="images/shopease-logo.png" alt="ShopEase" class="brand-mark-img" />
+          <span class="brand-text">ShopEase</span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+          <a href="#/" data-route="/">Home</a>
+          <a href="#/categories" data-route="/categories">Categories</a>
+          <a href="#/products" data-route="/products">Products</a>
+          <a href="#/tracking" data-route="/tracking">Track Order</a>
+          <a href="#/admin" data-route="/admin" id="adminNavLink" class="hidden">Admin</a>
+        </nav>
+      </div>
+
+      <div class="nav-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="globalSearchInput" placeholder="Search curated products, brands..." autocomplete="off" />
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          <svg id="sunIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="moonIcon" class="hidden" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <a href="#/wishlist" class="icon-btn badge-wrap" title="Wishlist" aria-label="Wishlist">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="badge hidden" id="wishlistBadge">0</span>
+        </a>
+
+        <a href="#/cart" class="icon-btn badge-wrap" title="Shopping Cart" aria-label="Shopping Cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="badge hidden" id="cartBadge">0</span>
+        </a>
+
+        <a href="#/profile" class="user-pill" id="navUserBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="navUserLabel">Sign In</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content View -->
+  <main id="app" class="main-content">
+    <div class="container loading-state">
+      <div class="spinner"></div>
+      <p>Preparing your curated store...</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#/" class="brand-logo">
+          <img src="images/shopease-logo.png" alt="ShopEase" class="brand-mark-img" />
+          <span class="brand-text">ShopEase</span>
+        </a>
+        <p>A curated marketplace for timeless essentials, refined technology, and elevated everyday living. Crafted with care in India.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#/products">All Products</a></li>
+          <li><a href="#/categories">Categories</a></li>
+          <li><a href="#/wishlist">Saved Wishlist</a></li>
+          <li><a href="#/cart">Shopping Bag</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#/orders">My Orders</a></li>
+          <li><a href="#/tracking">Track Order</a></li>
+          <li><a href="#/profile">My Profile</a></li>
+          <li><a href="#/login">Account Access</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Privileges</h4>
+        <ul>
+          <li><span>Free Express Shipping &gt; ₹999</span></li>
+          <li><span>100% Authentic Guarantee</span></li>
+          <li><span>Code: <strong>WELCOME10</strong> (10% Off)</span></li>
+          <li><span>Code: <strong>SHOPEASE20</strong> (20% Off)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ShopEase Commerce Pvt. Ltd. All rights reserved.</span>
+      <span>Prices inclusive of all taxes in INR (₹)</span>
+    </div>
+  </footer>
+
+  <!-- Invoice / Generic Modal -->
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalCloseBtn" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/fallback-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/pages.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
