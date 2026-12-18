@@ -345,8 +345,9 @@ const API = {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
-    // If opened directly as file:// without server, or if server is offline, use LocalBackend seamlessly
-    if (window.location.protocol !== 'file:' && !token.startsWith('local-')) {
+    // If opened directly as file://, hosted on GitHub Pages, or if server is offline, use LocalBackend seamlessly
+    const isStaticHost = window.location.protocol === 'file:' || window.location.hostname.endsWith('github.io');
+    if (!isStaticHost && !token.startsWith('local-')) {
       try {
         const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
         const data = await res.json().catch(() => ({}));

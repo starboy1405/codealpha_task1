@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ShopEase — Redirecting...</title>
+  <script>
+    (function () {
+      var parts = window.location.pathname.split('/').filter(Boolean);
+      var base = (window.location.hostname.endsWith('github.io') && parts.length > 0)
+        ? '/' + parts[0] + '/public/'
+        : '/public/';
+      window.location.replace(base + window.location.search + window.location.hash);
+    })();
+  </script>
+</head>
+<body>
+  <p>Redirecting to <a href="public/">ShopEase</a>...</p>
+</body>
+</html>
